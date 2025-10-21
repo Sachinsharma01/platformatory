@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: platformatory
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ecommerce
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    container_name: platformatory-backend
+    restart: always
+    env_file: .env
+    environment:
+      DATABASE_URL: prisma+postgres://accelerate.prisma-data.net/?api_key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqd3RfaWQiOjEsInNlY3VyZV9rZXkiOiJza19oc2NDYWZwTGNuNlo1WVE1UlJYTFAiLCJhcGlfa2V5IjoiMDFLN1lWSllWVjVRWkNTQVk1RU1YRDJXODYiLCJ0ZW5hbnRfaWQiOiJlNmY1M2EzYzJjNmJhNGE3NDBjZWU3YTQ4NGYwNDI1OWE2MmQ0ZjBiMDc3NGE0YWU3MGFhMTU5MTlkOWQzNmEyIiwiaW50ZXJuYWxfc2VjcmV0IjoiOWUwYjI1YjMtMmJhZS00YmNmLTk1OTUtNzllYjAzOGJlODM3In0.hZ1QUAqaIQ5PG7iTwHAKXhwiicfh1GaQm_tjdb-BRrg
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build: ./client
+    container_name: platformatory-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
