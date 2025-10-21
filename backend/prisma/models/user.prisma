@@ -1,0 +1,13 @@
+model User {
+    id        Int      @id @default(autoincrement())
+    name      String
+    email     String   @unique
+    password  String?  // Made optional for Auth0 users
+    auth0Id   String?  @unique // Auth0 user ID
+    cart      Cart[]
+    orders    Order[]
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("users")
+}
